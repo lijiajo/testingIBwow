@@ -1,87 +1,110 @@
 # IBDP Mission Control
 
-A personal IB Diploma dashboard that runs entirely in your browser — no accounts, no
-database, no build step. Track your six subjects, EE / TOK / CAS / IA / IO progress
-milestone-by-milestone, manage tasks in a spreadsheet-style table, count down
-deadlines, and calculate your predicted diploma total out of 45.
+Your personal IB Diploma dashboard. It runs in your web browser, looks like a
+clean paper planner, and remembers everything you type — no account, no
+internet needed once it's running.
 
 ![screenshot](docs/screenshot.png)
 
-## What's inside
+## What each tab does
 
-| Tab | What it does |
-|---|---|
-| **Overview** | Predicted /45 ring, tasks due this week, overdue count, syllabus completion, next deadlines, progress bars for every EE/TOK/IA/IO component |
-| **Subjects** | One card per subject: predicted + target grade, syllabus topic checklists (add/remove your own topics), and that subject's IA/IO milestones |
-| **EE · TOK · IA** | Detailed milestone trackers for the Extended Essay (with RPPF steps), TOK exhibition + essay, CAS, and every subject's IA/IO |
-| **Tasks** | Spreadsheet-style table — inline editing, sort by any column, filter by subject/type/status, search, color-coded priority & status, automatic red overdue highlighting |
-| **Deadlines** | Task due dates + key dates (exams, IA deadlines) merged into one countdown list, grouped by month |
-| **Calculator** | Per-subject component scores × weights → estimated grade (editable boundaries), plus the official EE+TOK core points matrix and diploma total |
+- **Overview** — your predicted total out of 45, tasks due this week, what's
+  overdue, and your next deadlines. Your daily starting point.
+- **Subjects** — one card per subject. Set your predicted and target grade,
+  and tick off syllabus topics as you learn them.
+- **EE · TOK · IA** — step-by-step checklists for the Extended Essay, TOK,
+  CAS, and every IA and IO. Tick a step, watch the progress bar move.
+- **Tasks** — your to-do list, laid out like a spreadsheet. Click any cell to
+  edit it. Overdue tasks turn red on their own.
+- **Deadlines** — everything with a date, in order, with a countdown.
+- **Calculator** — type in your test scores and it estimates your grade per
+  subject and your diploma total.
 
-Seeded subjects: **Math AA HL · English A Lang & Lit HL · Economics HL ·
-Business Management SL · Indonesian A Lang & Lit SL · ESS SL** — with real
-syllabus units and official component weightings (all editable).
+Your six subjects are already loaded: Math AA HL, English A Lang & Lit HL,
+Economics HL, Business Management SL, Indonesian A SL, and ESS SL.
 
-## How to run it on your computer
+## How to run it (step by step, no experience needed)
 
-You need the three files served over `http://localhost` (any simple server works).
+Think of this folder as a tiny website that lives on your computer. To open
+it, you start a little "server" with one command, then visit it in Chrome.
+It sounds technical but it's genuinely two steps once you've done it once.
 
-**Option A — Python (already installed on most computers):**
+### First time setup
 
-```bash
-cd path/to/this/folder
-python3 -m http.server 8000
-# Windows: py -m http.server 8000
-```
+**Step 1 — Get the folder onto your computer.**
+On the GitHub page for this project, click the green **Code** button, then
+**Download ZIP**. Unzip it somewhere easy to find, like your Desktop.
 
-Open **http://localhost:8000** in your browser. That's it.
+**Step 2 — Open a terminal.** (A terminal is just a window where you type
+commands.)
+- **Windows:** press the Start button, type `powershell`, press Enter.
+- **Mac:** press `Cmd + Space`, type `terminal`, press Enter.
 
-**Option B — Node:**
+**Step 3 — Point the terminal at the folder.**
+Type `cd ` (that's cd and a space), then **drag the unzipped folder from
+your Desktop onto the terminal window** — the path fills itself in.
+Press Enter.
 
-```bash
-cd path/to/this/folder
-npx serve .
-```
+**Step 4 — Start the dashboard.** Copy-paste one of these and press Enter:
 
-Open the URL it prints (usually **http://localhost:3000**).
+- Windows: `py -m http.server 8000`
+- Mac: `python3 -m http.server 8000`
 
-**On your phone (same wifi):** find your computer's local IP (e.g. `192.168.1.20`)
-and open `http://192.168.1.20:8000` in your phone's browser while the server runs.
+If it prints something like `Serving HTTP on ... port 8000` — it's working.
+(If Windows says Python isn't installed, a Microsoft Store window usually
+pops up — install it from there, it's free, then run the command again.)
 
-> You *can* also just double-click `index.html`, but browsers tie saved data to how
-> the page was opened — so pick one way of opening it and stick with it, or your
-> data will appear "missing" when you switch.
-
-## How saving works
-
-- Every edit **saves automatically** to your browser's local storage (watch the
-  "● saved" indicator in the sidebar). Close the tab, shut down, come back — it's all there.
-- Data lives **per browser, per device**. Your phone and laptop each keep their own copy.
-- **Back up** anytime with *Export backup (.json)* in the sidebar, and restore or move
-  to another device with *Import backup*. *Export tasks (.csv)* opens in Excel/Sheets.
-- Don't clear the browser's site data for localhost without exporting first.
-
-## Folder structure
+**Step 5 — Open your browser** and go to:
 
 ```
-index.html   app shell (sidebar, tabs)
-styles.css   the whole dark HUD theme
-seed.js      first-run data: subjects, syllabus topics, milestones, weightings
-app.js       state, autosave, rendering, calculator logic
+http://localhost:8000
 ```
 
-## Making it yours
+That's your dashboard. **Bookmark it.**
 
-- Grades, targets, topics, weights, and boundaries are all editable in the UI.
-- The starter key dates are placeholders — replace them with your school's real
-  IA/EE deadlines in the **Deadlines** tab.
-- Want different seed data (e.g. different works for English)? Edit `seed.js`, then
-  use *Reset all data* (export a backup first).
+### Every time after that
 
-## Later upgrades (if you want them)
+1. Open the terminal
+2. `cd` into the folder (Step 3 above)
+3. Run the Step 4 command
+4. Open your bookmark
 
-- **Access from anywhere:** deploy the folder free on Netlify/Vercel/GitHub Pages —
-  it's static files, so it just works. Data still stays per-device unless you add a
-  cloud store (e.g. Supabase).
-- **Cross-device sync:** the export/import JSON is the manual way; a cloud backend
-  is the automatic way.
+To stop it, just close the terminal window. Your data is already saved.
+
+### Common questions
+
+- **"I closed the terminal and the page won't load!"** — The terminal window
+  has to stay open while you use the dashboard. Minimize it, don't close it.
+- **"Can I open it on my phone?"** — Yes, if your phone is on the same wifi.
+  Ask your computer for its local IP address (Windows: type `ipconfig` in the
+  terminal; Mac: System Settings → Wi-Fi → Details) and visit
+  `http://THAT-ADDRESS:8000` on your phone. Note: your phone keeps its *own*
+  copy of the data.
+- **"Do I need internet?"** — Only for the nice font. Everything else works
+  offline.
+
+## How saving works (important!)
+
+- Everything you type **saves by itself, instantly**. You'll see "● saved" in
+  the sidebar flash whenever it does. Close everything, come back next week —
+  it's all still there.
+- Your data lives inside **your browser on your computer**. So always open
+  the dashboard the same way (the localhost bookmark), and don't use
+  "Clear browsing data" on it without backing up first.
+- **Backing up:** click **Export backup (.json)** in the sidebar — it
+  downloads one file containing everything. Keep it in Google Drive or
+  wherever. **Import backup** loads it back (or moves your data to another
+  computer). **Export tasks (.csv)** gives you a file that opens in Excel
+  or Google Sheets.
+
+## The files (in case you're curious)
+
+```
+index.html   the page itself
+styles.css   the design (serif minimalist theme)
+seed.js      the starter data — subjects, topics, checklists
+app.js       the brains — saving, calculating, rendering
+```
+
+The starter key dates in the Deadlines tab are guesses — replace them with
+your school's real IA and EE deadlines.

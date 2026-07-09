@@ -221,7 +221,7 @@ function renderOverview() {
     const p = pctDone(a.items);
     return `<div class="prog-row">
       <span class="p-label" title="${esc(a.tag)}">${esc(a.label)} <span class="dl-tag">· ${esc(a.tag)}</span></span>
-      <div class="bar"><div class="bar-fill" style="width:${p}%; background:${a.color}; box-shadow:0 0 8px ${a.color}55"></div></div>
+      <div class="bar"><div class="bar-fill" style="width:${p}%; background:${a.color}"></div></div>
       <span class="p-pct num">${p}%</span>
     </div>`;
   }).join("");
@@ -235,7 +235,7 @@ function renderOverview() {
         <span class="ss-pred" style="color:${subjColor(s)}">${s.predicted || "—"}</span>
         <span class="ss-target">/ target ${s.target}</span>
       </div>
-      <div class="bar"><div class="bar-fill" style="width:${p}%; background:${subjColor(s)}; box-shadow:none"></div></div>
+      <div class="bar"><div class="bar-fill" style="width:${p}%; background:${subjColor(s)}"></div></div>
     </div>`;
   }).join("");
 
@@ -249,10 +249,10 @@ function renderOverview() {
     <div class="panel bracketed hero">
       <div class="hero-ring">
         <svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="Predicted ${pts} of 45 points">
-          <circle cx="74" cy="74" r="${R}" fill="none" stroke="rgba(147,183,235,0.10)" stroke-width="9"/>
-          <circle cx="74" cy="74" r="${R}" fill="none" stroke="var(--accent)" stroke-width="9"
+          <circle cx="74" cy="74" r="${R}" fill="none" stroke="#ece8dd" stroke-width="7"/>
+          <circle cx="74" cy="74" r="${R}" fill="none" stroke="var(--accent)" stroke-width="7"
             stroke-linecap="round" stroke-dasharray="${(frac * C).toFixed(1)} ${C.toFixed(1)}"
-            transform="rotate(-90 74 74)" style="filter: drop-shadow(0 0 6px var(--accent-glow))"/>
+            transform="rotate(-90 74 74)"/>
         </svg>
         <div class="ring-center">
           <span class="ring-value">${pts}</span>
@@ -681,7 +681,7 @@ function renderCalculator() {
         <span class="micro">Core points</span>
         <div class="calc-est num" style="${core === "FAIL" ? "color:var(--critical); font-size:15px" : ""}">${core === null ? "—" : core === "FAIL" ? "FAIL" : core}</div>
       </div>
-      <div class="grade-box" style="border-color: rgba(57,135,229,0.4)">
+      <div class="grade-box" style="border-color: rgba(42,120,214,0.45)">
         <span class="micro">Predicted diploma total</span>
         <div class="calc-est num" style="color:var(--accent)">${pts} / 45</div>
       </div>
