@@ -63,3 +63,18 @@ image from glitter-graphics' servers (hotlinking) and links back to their
 site. Safer option: save the image into my `images/` folder and write my own
 `<img>` tag, so it doesn't break if their server changes. Add a small
 "graphics from glitter-graphics.com" credit in the footer.
+
+## Inspiration: kareemsoenharjo.com
+Not copying it, making my own version of the feeling.
+What I like about it:
+- handwritten signature as the logo, top left
+- a few big plain UPPERCASE links stacked on the left
+- one photo in the middle, lots of white space
+- white background, black text, simple sans-serif font
+- clicking a main link opens a smaller list of projects under it
+My version: my signature, my photo, sections = ZINES / ABOUT / CONTACT.
+
+## Progress
+- Lesson 1: HTML skeleton (sadgrl style)
+- Lesson 2: home page HTML: nav, links, list, images
+- Next, Lesson 3: style.css for the minimal look
